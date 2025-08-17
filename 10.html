@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dilkesh | Developer Portfolio</title>
+  <link rel="stylesheet" href="dilkesh.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="section-navbar">
+    <div class="container">
+      <div class="navbar">
+        <h1 class="logo">Dilkesh</h1>
+        <nav>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="section-hero" id="hero">
+      <div class="container grid grid-two--cols">
+        <div class="section-hero--content">
+          <p class="hero-subheading">Hey! I'm Dilkesh</p>
+          <h1 class="hero-heading">Your next Full Stack Developer</h1>
+          <p class="hero-para">I build modern responsive websites, interactive UIs, and solve real-world problems using code.</p>
+          <div class="hero-btn">
+            <a href="#contact" class="btn">Get in Touch</a>
+          </div>
+        </div>
+        <div class="section-hero--image">
+          <figure>
+            <img src="https://via.placeholder.com/400" alt="Dilkesh Hero Image" class="hero-img" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-about" id="about">
+      <div class="container">
+        <h2 class="section-common-heading">About Me</h2>
+        <p class="section-common-subheading">Learn more about who I am and what I do</p>
+        <div class="grid grid-two--cols">
+          <div class="about-content">
+            <p>I am a B.Tech student at IIIT Sonepat. Passionate about developing elegant software and clean UI, I have experience in C++, JavaScript, HTML/CSS, and modern development frameworks.</p>
+          </div>
+          <div class="about-image">
+            <img src="https://via.placeholder.com/400x300" alt="About Image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section-courses" id="courses">
+      <div class="container">
+        <h2 class="section-common-heading">My Courses</h2>
+        <p class="section-common-subheading">Topics I'm learning and teaching</p>
+        <div class="grid grid-three--cols">
+          <div class="course-box">
+            <h3>C++ & DSA</h3>
+            <p>Advanced problem solving, STL, memory management, and real-time projects.</p>
+          </div>
+          <div class="course-box">
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JavaScript, PHP, responsive design, and APIs.</p>
+          </div>
+          <div class="course-box">
+            <h3>Modern C++ Design</h3>
+            <p>Design patterns, performance tuning, RAII, and smart pointers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section-why--choose" id="why-us">
+      <div class="container">
+        <h2 class="section-common-heading">Why Choose Me?</h2>
+        <p class="section-common-subheading">Some good reasons to work with me</p>
+        <div class="grid grid-three--cols">
+          <div class="choose-box">
+            <h3>Clean Code</h3>
+            <p>I write maintainable, well-documented, and modular code.</p>
+          </div>
+          <div class="choose-box">
+            <h3>Performance Focused</h3>
+            <p>Optimize code for speed and memory. Benchmarking C++ designs is my thing.</p>
+          </div>
+          <div class="choose-box">
+            <h3>Project Experience</h3>
+            <p>Worked on Amazon clone, formal verification tools, and USB vulnerability detector on Linux.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section-blog" id="blog">
+      <div class="container">
+        <h2 class="section-common-heading">My Blog</h2>
+        <p class="section-common-subheading">Thoughts on development and tech</p>
+        <div class="grid grid-two--cols">
+          <article class="blog-box">
+            <h3>5 Ways to Optimize C++ Design Patterns</h3>
+            <p>Using smart pointers, move semantics, and compile-time constants to make your patterns faster and safer.</p>
+          </article>
+          <article class="blog-box">
+            <h3>Building an Amazon Clone from Scratch</h3>
+            <p>A journey through responsive design, CSS grid, and real e-commerce interactions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-contact" id="contact">
+      <div class="container">
+        <h2 class="section-common-heading">Contact Me</h2>
+        <p class="section-common-subheading">Let's build something together!</p>
+        <form action="#" method="POST" class="contact-form">
+          <div class="grid grid-two--cols">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+          </div>
+          <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section-footer">
+    <div class="container">
+      <p>&copy; 2025 Dilkesh. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

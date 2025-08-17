@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="author" content="Dilkesh" />
+  <title>Dilkesh | Developer Portfolio</title>
+
+  <!-- Font Awesome CDN -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="stylesheet" href="dilkesh.css" />
+</head>
+<style>@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700;900&family=Poppins:wght@200;300;400;600&family=Quicksand:wght@300;400;500;600;700&family=Urbanist:wght@300;400;500;600;700;800;900&display=swap");
+
+     /* Base rule */
+     * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+       font-family: "Urbanist", sans-serif;
+     }
+     
+     html {
+       font-size: 62.5%; /* 1rem = 10px */
+       scroll-snap-type: Y proximity;
+     }
+     
+     h1, h2, h3, h4, h5, h6 {
+       font-family: "Poppins", sans-serif;
+     }
+     
+     p, li, a, label {
+       font-family: "Urbanist", sans-serif;
+       font-size: 1.8rem;
+       letter-spacing: 0.1rem;
+       font-weight: 400;
+       color: var(--para-color);
+       line-height: 1.5;
+     }
+     
+     a {
+       text-decoration: none;
+     }
+     
+     li {
+       list-style: none;
+     }
+     
+     /* Theme */
+     :root {
+       --main-color: #0062ff;
+       --supporting-color: #ebf3fe;
+       --font-color: #424242;
+       --bg-color: #f7fcff;
+       --heading-color: #000a19;
+       --hero-heading-color: #003b99;
+       --white-color: #ffffff;
+       --para-color: #504e4d;
+       --bnt-hover-bg-color: #003b99;
+       --btn-box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+       --footer-bg-color: #040d12;
+     }
+     
+     /* Layout */
+     section {
+       scroll-snap-align: center;
+     }
+     
+     .container {
+       max-width: 142rem;
+       margin: 0 auto;
+       padding: 9.6rem 2.4rem;
+     }
+     
+     .is(.section-about, .section-blog, .section-contact, .section-course, .section-why--choose, .section-contact--homepage)
+       .container:first-child {
+       padding: 6.4rem 2.4rem 2.4rem 2.4rem;
+     }
+     
+     .grid {
+       display: grid;
+     }
+     
+     .grid-two--cols {
+       grid-template-columns: repeat(2, 1fr);
+     }
+     
+     .grid-three--cols {
+       grid-template-columns: repeat(3, 1fr);
+     }
+     
+     .grid-four--cols {
+       grid-template-columns: repeat(4, 1fr);
+     }
+     
+     /* Module / Reusable */
+     .section-common-heading {
+       font-size: 3.2rem;
+       font-weight: 700;
+       text-transform: capitalize;
+     }
+     
+     .section-common-subheading {
+       color: var(--heading-color);
+     }
+     
+     .section-common--title {
+       font-size: 2rem;
+       margin: 2.4rem 0 1.2rem 0;
+     }
+     
+     .fa-solid {
+       padding: 2.4rem;
+       background-color: var(--supporting-color);
+       font-size: 2.4rem;
+       border-radius: 50%;
+       color: var(--hero-heading-color);
+     }
+     
+     .btn {
+       display: inline-block;
+       padding: 1.2rem 3.2rem;
+       background-color: var(--main-color);
+       color: var(--white-color);
+       border-radius: 0.6rem;
+     }
+     
+     .btn:hover {
+       background-color: var(--bnt-hover-bg-color);
+       cursor: pointer;
+       box-shadow: var(--btn-box-shadow);
+     }
+     
+     /* Navbar Section */
+     .section-navbar {
+       width: 100%;
+       box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+     }
+     
+     .section-navbar .container {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 1.8rem 2.4rem;
+     }
+     
+     .section-navbar .navbar ul {
+       display: flex;
+       gap: 3.2rem;
+     }
+     
+     .section-navbar .navbar ul li a {
+       color: var(--heading-color);
+       text-transform: uppercase;
+       font-weight: 600;
+       font-size: 1.6rem;
+       display: inline-block;
+       position: relative;
+     }
+     
+     .section-navbar .navbar ul li a::after {
+       content: "";
+       position: absolute;
+       bottom: -0.3rem;
+       left: 0;
+       width: 0%;
+       border-bottom: 0.2rem solid var(--main-color);
+       transition: all 0.3s linear;
+     }
+     
+     .section-navbar .navbar ul li a:hover::after {
+       width: 100%;
+     }
+     
+     /* Hero Section */
+     main {
+       position: relative;
+       background-image: linear-gradient(to top right, #3d86fa, #4484fb, #679eff, #b3d2ff, #ebf3fe);
+     }
+     
+     .custom-shape-divider-bottom-1696162272 {
+       position: absolute;
+       bottom: 0;
+       left: 0;
+       width: 100%;
+       overflow: hidden;
+       line-height: 0;
+       transform: rotate(180deg);
+     }
+     
+     .custom-shape-divider-bottom-1696162272 svg {
+       position: relative;
+       display: block;
+       width: calc(100% + 1.3px);
+       height: 12rem;
+     }
+     
+     .custom-shape-divider-bottom-1696162272 .shape-fill {
+       fill: #ffffff;
+     }
+     
+     .section-hero .grid {
+       align-items: center;
+       gap: 6.4rem;
+     }
+     
+     .section-hero .hero-subheading {
+       text-transform: uppercase;
+       letter-spacing: 0.2rem;
+       font-size: 1.7rem;
+       word-spacing: 0.2rem;
+       color: var(--hero-heading-color);
+       font-weight: 700;
+     }
+     
+     .section-hero .hero-heading {
+       font-size: 5.8rem;
+       line-height: 1.5;
+       font-family: "Jost";
+       color: var(--hero-heading-color);
+       font-weight: 900;
+     }
+     
+     .section-hero .hero-para {
+       color: var(--white-color);
+       margin: 2rem 0 4.2rem 0;
+     }
+     
+     .section-hero--image img {
+       width: 100%;
+       height: auto;
+       transform: scaleX(-1);
+     }
+     
+     /* Media Queries */
+     @media (max-width: 1400px) {
+       html {
+         font-size: 56.25%; /* 1rem = 9px */
+       }
+     
+       .section-hero img {
+         width: 90%;
+       }
+     }
+     </style>
+<body>
+
+  <!-- Navbar Section -->
+  <header class="section-navbar">
+    <div class="container">
+      <a href="#"><h2>Dilkesh</h2></a>
+      <nav class="navbar">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="section-hero" id="hero">
+    <div class="container grid grid-two--cols">
+      <div class="section-hero--content">
+        <p class="hero-subheading">Welcome to My Portfolio</p>
+        <h1 class="hero-heading">Hi, I'm Dilkesh – A Passionate Developer</h1>
+        <p class="hero-para">Creating modern and responsive websites with a clean design.</p>
+        <a href="#contact" class="btn">Hire Me</a>
+      </div>
+      <div class="section-hero--image">
+        <img src="https://source.unsplash.com/600x400/?developer" alt="hero image" />
+      </div>
+    </div>
+
+    <!-- Custom SVG Divider -->
+    <div class="custom-shape-divider-bottom-1696162272">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M985.66,83.29C906.26,122.21,807,125.43,720.46,106.41..." class="shape-fill"></path>
+      </svg>
+    </div>
+  </main>
+
+  <!-- About Section -->
+  <section class="section-about" id="about">
+    <div class="container grid grid-three--cols">
+      <div class="about-div icon">
+        <img src="https://img.icons8.com/color/96/html-5.png" alt="HTML" />
+        <h3 class="section-common--title">HTML</h3>
+        <p>Semantic, accessible and SEO-friendly markup.</p>
+      </div>
+      <div class="about-div icon">
+        <img src="https://img.icons8.com/color/96/css3.png" alt="CSS" />
+        <h3 class="section-common--title">CSS</h3>
+        <p>Responsive layouts, animations and styling.</p>
+      </div>
+      <div class="about-div icon">
+        <img src="https://img.icons8.com/color/96/javascript--v1.png" alt="JS" />
+        <h3 class="section-common--title">JavaScript</h3>
+        <p>Adding interactivity with modern JS features.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Section -->
+  <section class="section-course" id="courses">
+    <div class="container grid grid-four--cols">
+      <div class="course-div">
+        <div class="icon"><i class="fa-solid fa-code"></i></div>
+        <h3 class="section-common--title">Web Development</h3>
+        <p>Frontend + Backend development using modern stack.</p>
+      </div>
+      <div class="course-div">
+        <div class="icon"><i class="fa-solid fa-database"></i></div>
+        <h3 class="section-common--title">Database</h3>
+        <p>MySQL, MongoDB, and Firebase integration.</p>
+      </div>
+      <div class="course-div">
+        <div class="icon"><i class="fa-solid fa-robot"></i></div>
+        <h3 class="section-common--title">AI & ML</h3>
+        <p>Learning basics of AI with hands-on Python projects.</p>
+      </div>
+      <div class="course-div">
+        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 class="section-common--title">Cyber Security</h3>
+        <p>Basic concepts of ethical hacking and encryption.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="section-contact--homepage" id="contact">
+    <div class="container grid grid-two--cols">
+      <div class="contact-content">
+        <h2 class="contact-title">Let's Work Together</h2>
+        <p>I'm open for freelance projects and collaborations. Send me a message!</p>
+        <a href="#actual-contact" class="btn">Contact Me <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="contact-image">
+        <img src="https://source.unsplash.com/500x300/?contact" alt="contact" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Actual Contact Form -->
+  <section class="section-contact" id="actual-contact">
+    <div class="container">
+      <form action="contact_form_handler.php" method="POST">
+        <div class="grid grid-two--cols contact-content">
+          <div>
+            <label for="username">Name</label>
+            <input type="text" name="username" placeholder="Enter your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="message">Message</label>
+          <textarea name="message" rows="5" placeholder="Your message here..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-submit">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>

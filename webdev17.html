@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Motivational Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: white;
+    }
+    .light-mode {
+      background-color: #f5f5f5;
+      color: black;
+    }
+    select, input[type="text"], button {
+      margin: 10px 5px;
+      padding: 6px;
+    }
+    #todoList {
+      list-style: none;
+      padding: 0;
+    }
+    #todoList li {
+      margin: 5px 0;
+    }
+    .remove-btn {
+      margin-left: 10px;
+      color: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="timeGreeting"></h2>
+  <h2 id="welcomeMessage"></h2>
+  <p id="quote"></p>
+
+  <label for="themeSelect">Choose Theme:</label>
+  <select id="themeSelect">
+    <option value="light">Light Mode</option>
+    <option value="dark">Dark Mode</option>
+  </select>
+
+  <label for="fontSize">Font Size:</label>
+  <select id="fontSize">
+    <option value="16px">Normal</option>
+    <option value="20px">Large</option>
+    <option value="24px">Extra Large</option>
+  </select>
+
+  <h3>To-Do List</h3>
+  <input type="text" id="taskInput" placeholder="Enter new task">
+  <button onclick="addTask()">Add</button>
+  <ul id="todoList"></ul>
+
+  <script>
+    // --------- MOTIVATIONAL QUOTES ---------
+    const quotes = [
+      "Believe you can and you're halfway there.",
+      "Your limitation—it's only your imagination.",
+      "Push yourself, because no one else is going to do it for you.",
+      "Sometimes later becomes never. Do it now.",
+      "Great things never come from comfort zones."
+    ];
+
+    // --------- TIME-BASED GREETING ---------
+    const hours = new Date().getHours();
+    let timeGreeting = "";
+    if (hours < 12) {
+      timeGreeting = "Good Morning";
+    } else if (hours < 18) {
+      timeGreeting = "Good Afternoon";
+    } else {
+      timeGreeting = "Good Evening";
+    }
+    document.getElementById("timeGreeting").textContent = timeGreeting;
+
+    // --------- ASK USER NAME AND GREET ---------
+    let userName = sessionStorage.getItem("userName");
+    if (!userName) {
+      userName = prompt("What is your name?");
+      if (userName) {
+        sessionStorage.setItem("userName", userName);
+      }
+    }
+    if (userName) {
+      const formattedName = userName.trim().charAt(0).toUpperCase() + userName.slice(1);
+      document.getElementById("welcomeMessage").textContent = `Hello, ${formattedName}!`;
+    }
+
+    // --------- RANDOM QUOTE DISPLAY ---------
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").textContent = `"${quotes[randomIndex]}"`;
+
+    // --------- THEME & FONT SIZE SETTINGS ---------
+    const themeSelect = document.getElementById("themeSelect");
+    const fontSizeSelect = document.getElementById("fontSize");
+
+    // Apply saved theme and font size
+    function applyPreferences() {
+      const savedTheme = localStorage.getItem("theme") || "light";
+      const savedFontSize = localStorage.getItem("fontSize") || "16px";
+
+      document.body.classList.toggle("dark-mode", savedTheme === "dark");
+      document.body.classList.toggle("light-mode", savedTheme === "light");
+      themeSelect.value = savedTheme;
+
+      document.body.style.fontSize = savedFontSize;
+      fontSizeSelect.value = savedFontSize;
+    }
+
+    // Save preferences on change
+    themeSelect.addEventListener("change", () => {
+      localStorage.setItem("theme", themeSelect.value);
+      applyPreferences();
+    });
+
+    fontSizeSelect.addEventListener("change", () => {
+      localStorage.setItem("fontSize", fontSizeSelect.value);
+      applyPreferences();
+    });
+
+    applyPreferences();
+
+    // --------- TO-DO LIST ---------
+    const todoList = document.getElementById("todoList");
+    const taskInput = document.getElementById("taskInput");
+
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+      tasks.forEach(task => addTaskToDOM(task));
+    }
+
+    function addTask() {
+      const task = taskInput.value.trim();
+      if (task !== "") {
+        addTaskToDOM(task);
+        saveTask(task);
+        taskInput.value = "";
+      }
+    }
+
+    function addTaskToDOM(task) {
+      const li = document.createElement("li");
+      li.textContent = task;
+
+      const span = document.createElement("span");
+      span.textContent = "✖";
+      span.className = "remove-btn";
+      span.onclick = function () {
+        li.remove();
+        removeTask(task);
+      };
+
+      li.appendChild(span);
+      todoList.appendChild(li);
+    }
+
+    function saveTask(task) {
+      const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+      tasks.push(task);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function removeTask(taskToRemove) {
+      let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+      tasks = tasks.filter(task => task !== taskToRemove);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+    loadTasks();
+  </script>
+</body>
+</html>

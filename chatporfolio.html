@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Portfolio Website</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+     <style>
+          * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+          }
+
+          body {
+               background-color: rgb(0, 0, 33);
+               color: white;
+               font-family: "Poppins", sans-serif;
+          }
+
+          nav {
+               display: flex;
+               justify-content: space-around;
+               align-items: center;
+               height: 80px;
+               background-color: rgb(18, 18, 62);
+          }
+
+          nav ul {
+               display: flex;
+               justify-content: center;
+          }
+
+          nav ul li {
+               list-style: none;
+               margin: 0 23px;
+               cursor: pointer;
+          }
+
+          .left {
+               font-size: 1.5rem;
+          }
+
+          .firstSection {
+               display: flex;
+               justify-content: space-around;
+               align-items: center;
+               margin: 50px 0;
+               padding: 0 5%;
+          }
+
+          .firstSection div {
+               width: 40%;
+          }
+
+          .leftSection {
+               /* Removed red background */
+          }
+
+          .rightSection {
+               /* Remove any background */
+               background: transparent;
+          }
+
+          .rightSection img {
+               width: 100%;
+               margin-top: 30px;
+               border-radius: 10px;
+          }
+     </style>
+</head>
+<body>
+     <header>
+          <nav>
+               <div class="left">Dilkesh Portfolio</div>
+               <div class="right">
+                    <ul>
+                         <li>Home</li>
+                         <li>About</li>
+                         <li>Services</li>
+                         <li>Projects</li>
+                         <li>Contact Me</li>
+                    </ul>
+               </div>
+          </nav>
+     </header>
+     <main>
+          <section class="firstSection">
+               <div class="leftSection">
+                    <h2>Hi, My name is Dilkesh</h2>
+                    <div>I am a Web Developer</div>
+               </div>
+               <div class="rightSection">
+                    <img src="pg.png" alt="Profile Picture">
+               </div>
+          </section>
+     </main>
+</body>
+</html>

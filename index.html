@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dilkesh | Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #38bdf8;
+      --secondary-color: #0f172a;
+      --accent-color: #1e293b;
+      --highlight-color: #a78bfa;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --box-color: #1e293b;
+      
+    }
+
+    body[data-theme='green'] {
+      --primary-color: #4ade80;
+      --highlight-color: #bbf7d0;
+    }
+
+    body[data-theme='purple'] {
+      --primary-color: #a78bfa;
+      --highlight-color: #ddd6fe;
+    }
+
+    body[data-theme='red'] {
+      --primary-color: #f87171;
+      --highlight-color: #fecaca;
+    }
+    body[data-theme='light'] {
+      --primary-color: #2563eb;
+      --secondary-color: #ffffff;
+      --accent-color: #f1f5f9;
+      --highlight-color: #dbeaff;
+      --text-light: #1e293b;
+      --text-muted: #64748b;
+      --box-color: #e2e8f3;
+    }
+
+    body[data-theme='dark'] {
+      --primary-color: #38bdf8;
+      --secondary-color: #0f172a;
+      --accent-color: #1e293b;
+      --highlight-color: #a78bfa;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --box-color: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--secondary-color);
+      color: var(--text-light);
+      scroll-behavior: smooth;
+      line-height: 1.6;
+      
+    }
+
+    nav {
+      background-color: var(--accent-color);
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 10%;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav .left {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      padding-right:50px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 550;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      bottom: -5px;
+      left: 0px;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary-color);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .firstSection {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 100px 10%;
+    
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #010021 0%, var(--secondary-color) 100%);
+      min-height: 90vh;
+    }
+
+    .leftSection {
+      max-width: 600px;
+      font-size: 2.5rem;
+      padding-right:20px;
+      margin-right: 60%;
+    }
+
+    .leftSection span.purple {
+      color: var(--highlight-color);
+    }
+
+    .leftSection .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .leftSection .btn {
+      padding: 12px 24px;
+      background-color: var(--primary-color);
+      color: var(--secondary-color);
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .leftSection .btn:hover {
+      background-color: var(--highlight-color);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .leftSection .btn i {
+      font-size: 1.2rem;
+    }
+
+    .rightSection img {
+      max-width: 100%;
+      padding-top: 20%;
+      height: auto;
+      border-radius: 16px;
+      animation: float 3s ease-in-out infinite;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .secondSection {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 4%;
+      background-color: var(--secondary-color);
+      color: var(--text-light);
+    }
+
+    .secondSection h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--primary-color);
+      position: relative;
+    }
+
+    .secondSection h1::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--primary-color);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .vertical {
+      background: var(--box-color);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s;
+      border-top: 3px solid var(--primary-color);
+    }
+
+    .vertical:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .image-top {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      /* filter: brightness(0) invert(1); */
+    }
+
+    .vertical-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .vertical-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-contact {
+      padding: 100px 5%;
+      background-color: var(--accent-color);
+      color: var(--text-light);
+    }
+
+    .section-contact .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .section-contact h2 {
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-contact h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--primary-color);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .section-contact label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .section-contact input,
+    .section-contact textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid var(--box-color);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      background-color: var(--secondary-color);
+      color: var(--text-light);
+      transition: all 0.3s;
+    }
+
+    .section-contact input:focus,
+    .section-contact textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .section-contact textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .section-contact .mb-3 {
+      margin-bottom: 30px;
+    }
+
+    .section-contact button {
+      padding: 15px 30px;
+      background-color: var(--primary-color);
+      border: none;
+      color: var(--secondary-color);
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 0 auto;
+      min-width: 200px;
+    }
+
+    .section-contact button:hover {
+      background-color: var(--highlight-color);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .map {
+      padding: 0 5%;
+      margin-bottom: -7px;
+    }
+
+    .map iframe {
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      background-color: var(--secondary-color);
+      padding: 80px 5% 40px;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer div h3 {
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer div h3::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      background: var(--primary-color);
+      bottom: -8px;
+      left: 0;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 12px;
+      transition: all 0.3s;
+    }
+
+    .footer ul li:hover {
+      color: var(--primary-color);
+      transform: translateX(5px);
+    }
+
+    .footer ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer ul li a:hover {
+      color: var(--primary-color);
+    }
+
+    .footer ul li i {
+      font-size: 1.2rem;
+      width: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .text-right {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--accent-color);
+      grid-column: 1 / -1;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      height: 100vh;
+      width: 300px;
+      background-color: var(--accent-color);
+      padding: 80px 30px;
+      box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+      transition: left 0.3s ease;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar h2 {
+      color: var(--primary-color);
+      margin-bottom: 40px;
+      font-size: 2rem;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 25px 0;
+    }
+
+    .sidebar ul li a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+      color: var(--primary-color);
+      transform: translateX(5px);
+    }
+
+    .sidebar ul li a i {
+      font-size: 1.2rem;
+      width: 25px;
+    }
+
+    #themeSwitcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+
+    #themeSwitcher:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    #sidebarToggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      background: var(--primary-color);
+      border: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+
+    #sidebarToggle:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Overlay when sidebar is active */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Responsive adjustments */
+    @media(max-width: 800px) {
+      .firstSection {
+        text-align: center;
+      }
+      
+      .leftSection {
+        margin-bottom: 50px;
+      }
+      
+      .rightSection img {
+        max-width: 70%;
+      }
+    }
+
+    @media(max-width: 568px) {
+      nav ul {
+        display: none;
+      }
+      
+      .leftSection {
+        font-size: 2rem;
+      }
+      
+      .vertical-title {
+        font-size: 1.1rem;
+      }
+      
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 576px) {
+      .leftSection {
+        font-size: 1.8rem;
+      }
+      
+      .leftSection .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .section-contact button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 1100px) {
+  .container, .secondSection, .footer, .section-contact .container {
+    max-width: 95vw;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  nav, .firstSection {
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+}
+
+@media (max-width: 800px) {
+  .firstSection {
+    flex-direction: column;
+    padding: 40px 4vw 20px 4vw;
+    text-align: center;
+  }
+  .leftSection {
+    margin: 0 0 42px 0;
+    font-size: 2rem;
+    padding: 0;
+    max-width: 98vw;
+  }
+  .rightSection img,
+  .profile-gradient img {
+    width: 160px;
+    height: 160px;
+  }
+  .profile-gradient {
+    width: 180px;
+    height: 180px;
+  }
+  nav ul {
+    gap: 24px;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 568px) {
+  .container, .secondSection, .footer, .section-contact .container {
+    padding: 6px 0px;
+  }
+  nav ul {
+    display: none;
+  }
+  #sidebarToggle,
+  #themeSwitcher {
+    top: 10px !important;
+    font-size: 1.7rem;
+    padding: 10px;
+  }
+  .firstSection {
+    padding-top: 55px;
+    padding-bottom: 25px;
+    font-size: 1.1rem;
+  }
+  .vertical,
+  .fact-block {
+    min-width: 80vw;
+    font-size: 1rem;
+  }
+  h2, .secondSection h1, .section-contact h2 {
+    font-size: 1.22rem !important;
+  }
+  .profile-gradient {
+    width: 130px;
+    height: 130px;
+  }
+  .profile-gradient img {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 470px) {
+  .leftSection {
+    font-size: 1.3rem !important;
+    max-width: 95vw;
+  }
+  nav {
+    padding: 10px 0;
+  }
+  .profile-gradient {
+    width: 100px;
+    height: 100px;
+  }
+  .profile-gradient img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+    .profile-gradient {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: linear-gradient(270deg,
+    #38bdf8,
+    #a78bfa,
+    #4ade80,
+    #f87171,
+    #f8fafc,
+    #fecd1a,
+    #00ffe4,
+    #7515ff
+  );
+  background-size: 1600% 1600%;
+  animation: rainbowGlow 12s ease-in-out infinite;
+  box-shadow:
+    0 0 60px 20px rgba(56,189,248,0.15),
+    0 0 0 8px rgba(167,139,250,0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  position: relative;
+  
+}
+
+
+.profile-gradient img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #fff;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.11);
+  
+}
+
+@keyframes rainbowGlow {
+  0% {background-position: 0% 50%;}
+  25% {background-position: 50% 0%;}
+  50% {background-position: 100% 50%;}
+  75% {background-position: 50% 100%;}
+  100% {background-position: 0% 50%;}
+}
+
+@media (max-width: 900px) {
+  .profile-gradient {
+    width: 220px;
+    height: 220px;
+  }
+  .profile-gradient img {
+    width: 180px;
+    height: 180px;
+  }
+}
+.profile-gradient {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: linear-gradient(270deg,
+    #38bdf8,
+    #a78bfa,
+    #4ade80,
+    #f87171,
+    #f8fafc,
+    #fecd1a,
+    #00ffe4,
+    #7515ff
+  );
+  background-size: 1600% 1600%;
+  animation: rainbowGlow 12s ease-in-out infinite;
+  box-shadow:
+    0 0 60px 20px rgba(56,189,248,0.15),
+    0 0 0 8px rgba(167,139,250,0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  position: relative;
+}
+.profile-gradient img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #fff;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.11);
+}
+@keyframes rainbowGlow {
+  0% {background-position: 0% 50%;}
+  25% {background-position: 50% 0%;}
+  50% {background-position: 100% 50%;}
+  75% {background-position: 50% 100%;}
+  100% {background-position: 0% 50%;}
+}
+@media (max-width: 900px) {
+  .profile-gradient {
+    width: 220px;
+    height: 220px;
+  }
+  .profile-gradient img {
+    width: 180px;
+    height: 180px;
+  }
+}
+.profile{
+  margin-left: 190%;
+  margin-top: -70%;
+  position: relative;
+
+}
+
+
+    
+  </style>
+</head>
+<body data-theme="default">
+
+<!-- Theme Switcher -->
+<select id="themeSwitcher">
+  <option value="default">Blue Theme</option>
+  <option value="light">Light Theme</option>
+  <option value="dark">Dark Theme</option>
+  <option value="green">Green Theme</option>
+  <option value="purple">Purple Theme</option>
+  <option value="red">Red Theme</option>
+</select>
+
+<!-- Sidebar Toggle -->
+<button id="sidebarToggle">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="https://clever-bienenstitch-1dfbcb.netlify.app/"><i class="fas fa-user"></i> About</a></li>
+    <li><a href="#"><i class="fas fa-briefcase"></i> Services</a></li>
+    <li><a href="#"><i class="fas fa-project-diagram"></i> Projects</a></li>
+    <li><a href="#actual-contact"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="https://courageous-licorice-003eb4.netlify.app/"><i class="fa-solid fa-city"></i></i> My village</a></li>
+  </ul>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="left">Dilkesh</div>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="https://clever-bienenstitch-1dfbcb.netlify.app/">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#actual-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="firstSection">
+  <div class="leftSection">
+    Hi, My name is <span class="purple">Dilkesh</span>
+    <div>and I am a passionate Web Developer</div>
+    <span id="element"></span>
+    
+    <div class="buttons">
+      <a href="realAmazonclone.html"><button class="btn"><i class="fas fa-external-link-alt"></i> My Amazon Clone</button></a>
+      <a href="#actual-contact"><button class="btn"><i class="fas fa-paper-plane"></i> Contact Me</button></a>
+    </div>
+    <div class="profile">
+  <div class="profile-gradient">
+    <img src="p1.png" alt="Dilkesh Profile Photo">
+  </div>
+</div>
+
+  <!-- </div>
+  <div class="rightSection">
+    <img src="p1.png" alt="Dilkesh Image">
+  </div> -->
+</section>
+
+<!-- Work Section -->
+<section class="secondSection">
+  <h1>My Work Experience</h1>
+  <div class="box">
+    <div class="vertical">
+      <img class="image-top" src="videogame.jpg" alt="Video Game Designer">
+      <div class="vertical-title">HTML Developer</div>
+      <div class="vertical-desc">Built responsive layouts and animated interfaces with modern CSS and JavaScript frameworks.</div>
+    </div>
+    <div class="vertical">
+      <img class="image-top" src="facebooklogo.png" alt="Facebook Logo">
+      <div class="vertical-title">Node.js - Facebook</div>
+      <div class="vertical-desc">Worked on GraphQL APIs & backend microservices architecture for large-scale applications.</div>
+    </div>
+    <div class="vertical">
+      <img class="image-top" src="twiterlogo.png">
+      <div class="vertical-title">Frontend - Twitter</div>
+      <div class="vertical-desc">Optimized widgets and timeline performance using React and advanced state management.</div>
+    </div>
+    <div class="vertical">
+      <img class="image-top" src="githublogo.png" >
+      <div class="vertical-title">Open Source - GitHub</div>
+      <div class="vertical-desc">Maintained and contributed React components library used by thousands of developers.
+      </div>
+      </div>
+      <div class="vertical">
+      <img class="image-top" src="javalogo1.png">
+      <div class="vertical-title">Open Source - Java</div>
+      <div class="vertical-desc"> Developed multiple Java applications including desktop software, backend systems, and automation tools.</div>
+    </div>
+    <div class="vertical">
+  <img class="image-top" src="c++ logo.png" alt="C++ Logo">
+  <div class="vertical-title">Open Source - C++</div>
+  <div class="vertical-desc">Developed various C++ applications including system software, game engines, and performance-critical tools.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section-contact" id="actual-contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <form action="https://formspree.io/f/xvgaqyvn" method="POST">
+      <div class="contact-content">
+        <div>
+          <label for="username">Name</label>
+          <input type="text" name="username" placeholder="Enter your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" name="email" placeholder="Enter your email" required />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="message">Message</label>
+        <textarea name="message" rows="5" placeholder="Your message here..." required></textarea>
+      </div>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Map -->
+<div class="map">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3491.188059584499!2d77.10134887410887!3d28.952146069497505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390dadd1ccaa6249%3A0x79dedc8ba40cf3ac!2sIndian%20Institute%20Of%20Information%20Technology%20Sonepat!5e0!3m2!1sen!2sin!4v1745905721856!5m2!1sen!2sin" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer">
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> About</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Projects</a></li>
+        <li><a href="#actual-contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <ul>
+        <li><a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+        <li><a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+        <li><a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+        <li><a href="https://www.youtube.com/channel/UCDLKQQzY-zlLyIeUrBK3gQg" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+        <li><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+        
+      </ul>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Resume</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Skills</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Certificates</a></li>
+        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+      </ul>
+      
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.google.com/" target="_blank"><i class="fa-brands fa-google"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="text-right">© 2025 Dilkesh's Portfolio. All rights reserved.</div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+  // Typed.js animation
+  new Typed('#element', {
+    strings: ['Web Developer.', 'Video Designer.', 'Creative Coder.', 'UI Designer.', 'Full Stack Developer.'],
+    typeSpeed: 60,
+    backSpeed: 40,
+    loop: true,
+  });
+
+  // Sidebar toggle
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  });
+  
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+
+  // Theme switcher
+  document.getElementById('themeSwitcher').addEventListener('change', (e) => {
+    document.body.setAttribute('data-theme', e.target.value);
+    // Store theme preference in localStorage
+    localStorage.setItem('portfolioTheme', e.target.value);
+  });
+  
+  // Check for saved theme preference
+  const savedTheme = localStorage.getItem('portfolioTheme');
+  if (savedTheme) {
+    document.body.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeSwitcher').value = savedTheme;
+  }
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+      
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+  
+</script>
+
+</body>
+</html>
